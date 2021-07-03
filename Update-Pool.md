@@ -1,4 +1,8 @@
-# Calculate the hash of your metadata file
+## Download last pool metadata
+```
+wget https://gist.githubusercontent.com/solidsnakedev/39678d4b04ebe937bfda50c7f3477382/raw/6876eec91ee605e8862314f14cfaff8cf7dd9d04/poolMetadata_1_2.json -O pool_Metadata.json
+```
+## Calculate the hash of your metadata file
 ```
 cardano-cli stake-pool metadata-hash --pool-metadata-file ~/pool-keys/data/pool_Metadata.json > pool_MetadataHash.txt
 ```
