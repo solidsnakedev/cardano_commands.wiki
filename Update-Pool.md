@@ -63,7 +63,7 @@ cardano-cli stake-address delegation-certificate \
 ***
 
 # Block producer
-## find the tip of the blockchain
+## Find the tip of the blockchain
 ```
 currentSlot=$(cardano-cli query tip --mainnet | jq -r '.slot')
 echo Current Slot: $currentSlot
