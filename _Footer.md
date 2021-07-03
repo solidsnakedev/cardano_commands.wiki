@@ -8,6 +8,8 @@ Cardano reference websites
 
 [Adapools](https://adapools.org/pool/2f17551ea621427535afc23e233b2d6a40ef44999ced2b6b7b0ea8fc)
 
+[Adastat](https://adastat.net/pools/2f17551ea621427535afc23e233b2d6a40ef44999ced2b6b7b0ea8fc)
+
 [PoolTool](https://pooltool.io/pool/2f17551ea621427535afc23e233b2d6a40ef44999ced2b6b7b0ea8fc)
 
 [Pool vet](https://pool.vet/#ELEMENTAL%20Stake%20Pool)
