@@ -126,6 +126,11 @@ fee=$(cardano-cli transaction calculate-min-fee \
     --protocol-params-file ~/pool-keys/data/protocol.json | awk '{ print $1 }')
 echo fee: $fee
 ```
+```
+fee=$((fee + 100))
+echo fee: $fee
+```
+
 TODO: Add a bit more to the fees ++
 
 ## Calculate your change output.
