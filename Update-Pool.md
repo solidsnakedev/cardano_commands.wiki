@@ -126,7 +126,7 @@ cardano-cli transaction build-raw \
 
 ***
 
-# air-gapped machine
+# Air-gapped machine
 ## Sign the transaction.
 ```
 cardano-cli transaction sign \
