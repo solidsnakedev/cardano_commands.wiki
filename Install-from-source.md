@@ -1,3 +1,100 @@
-sudo cp $(find ~/cardano-node/dist-newstyle/build -type f -name "cardano-cli" -type f -name "cardano-cli") ~/.local/bin/cardano-cli
+## For Debian/Ubuntu, use the following instead:
+```
+sudo apt-get update -y
+sudo apt-get install automake build-essential pkg-config libffi-dev libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev make g++ tmux git jq wget libncursesw5 libtool autoconf -y
+```
+## Downloading, unpacking, installing, and updating Cabal
+Download the relevant `cabal-install` (version 3.4.0.0) binary from https://www.haskell.org/cabal/download.html
+```
+wget https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+tar -xf cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+rm cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+mkdir -p ~/.local/bin
+mv cabal ~/.local/bin/
+```
+## Verify that ~/.local/bin is in your PATH:
+```
+echo $PATH
+```
+If ~/.local/bin is not in the PATH, you need to add the following line to your .bashrc file
+```
+export PATH="~/.local/bin:$PATH"
+```
+and source the file:
+```
+source .bashrc
+```
+## Update cabal:
+```
+cabal update
+```
+## Confirm that you installed cabal version 3.4.0.0:
+```
+cabal --version
+```
+## Download and install the latest version of GHC:
+```
+wget https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
+tar -xf ghc-8.10.4-x86_64-deb9-linux.tar.xz
+rm ghc-8.10.4-x86_64-deb9-linux.tar.xz
+cd ghc-8.10.4
+./configure
+sudo make install
+```
 
+## Download and install libsodium:
+```
+git clone https://github.com/input-output-hk/libsodium
+cd libsodium
+git checkout 66f017f1
+./autogen.sh
+./configure
+make
+sudo make install
+```
+## Add the following to your .bashrc file and source it:
+```
+export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"
+export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH"
+```
+
+## Download the Cardano node sources:
+```
+git clone https://github.com/input-output-hk/cardano-node.git
+```
+
+## Change the working directory to the downloaded source code folder:
+```
+cd cardano-node
+```
+## Check out the latest version of cardano-node 
+(choose the tag with the highest version number: TAGGED-VERSION):
+```
+git fetch --all --recurse-submodules --tags
+git tag
+git checkout tags/<TAGGED VERSION>
+```
+## Configuring the build options
+We explicitly use the GHC version that we installed earlier. This avoids defaulting to a system version of GHC that might be older than the one you have installed.
+```
+cabal configure --with-compiler=ghc-8.10.4
+```
+Note, that for a development build you can avoid installing the custom libsodium library and add the following lines to the local project file:
+```
+echo "package cardano-crypto-praos" >>  cabal.project.local
+echo "  flags: -external-libsodium-vrf" >>  cabal.project.local
+```
+
+## Building and installing the node
+Build the node and CLI with cabal:
+```
+cabal build all
+```
+
+## Install the newly built node and CLI commands to the ~/.local/bin directory:
+```
+sudo cp $(find ~/cardano-node/dist-newstyle/build -type f -name "cardano-cli") ~/.local/bin/cardano-cli
+```
+```
 sudo cp $(find ~/cardano-node/dist-newstyle/build -type f -name "cardano-node") ~/.local/bin/cardano-node
+```
