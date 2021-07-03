@@ -133,6 +133,10 @@ cardano-cli transaction sign \
     --mainnet \
     --out-file ~/pool-keys/data/tx.signed
 ```
+
+***
+# Block producer
+
 ## Send the transaction.
 ```
 cardano-cli transaction submit \
