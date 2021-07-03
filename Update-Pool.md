@@ -3,6 +3,8 @@
 cardano-cli stake-pool metadata-hash --pool-metadata-file ~/pool-keys/data/pool_Metadata.json > pool_MetadataHash.txt
 ```
 
+***
+
 # Air-gapped machine
 ## Update the below registration-certificate
 ```
@@ -24,35 +26,25 @@ cardano-cli stake-pool registration-certificate \
 --out-file ~/pool-keys/data/pool-registration.cert
 ```
 
-
-
-##################################################################################
-//air-gapped offline machine//
-To honor your pledge, create a delegation certificate:
-##################################################################################
-
+## To honor your pledge, create a delegation certificate:
+```
 cardano-cli stake-address delegation-certificate \
 --stake-verification-key-file ~/pool-keys/stake.vkey \
 --cold-verification-key-file ~/pool-keys/cold.vkey \
 --out-file ~/pool-keys/data/delegation.cert
+```
 
+***
 
-
-
-##################################################################################
-find the tip of the blockchain
-##################################################################################
-
+# Block producer
+## find the tip of the blockchain
+```
 currentSlot=$(cardano-cli query tip --mainnet | jq -r '.slot')
 echo Current Slot: $currentSlot
+```
 
-
-
-
-##################################################################################
-Find your balance and UTXOs.
-##################################################################################
-
+## Find your balance and UTXOs.
+```
 cardano-cli query utxo \
     --address $(cat ~/pool-keys/payment.addr) \
     --mainnet > ~/pool-keys/data/fullUtxo.out
@@ -75,14 +67,10 @@ done < ~/pool-keys/data/balance.out
 txcnt=$(cat ~/pool-keys/data/balance.out | wc -l)
 echo Total ADA balance: ${total_balance}
 echo Number of UTXOs: ${txcnt}
+```
 
-
-
-
-##################################################################################
-Draft the transaction
-##################################################################################
-
+## Draft the transaction
+```
 cardano-cli transaction build-raw \
     ${tx_in} \
     --tx-out $(cat ~/pool-keys/payment.addr)+${total_balance} \
@@ -91,22 +79,17 @@ cardano-cli transaction build-raw \
     --certificate-file ~/pool-keys/data/pool-registration.cert \
     --certificate-file ~/pool-keys/data/delegation.cert \
     --out-file ~/pool-keys/data/tx.tmp
+```
 
-
-##################################################################################
-Get protocol parameters
-##################################################################################
-
+## Get protocol parameters
+```
 cardano-cli query protocol-parameters \
   --mainnet \
   --out-file ~/pool-keys/data/protocol.json
-	
+```
 
-
-##################################################################################
-Calculate the minimum fee:
-##################################################################################
-
+## Calculate the minimum fee:
+```
 fee=$(cardano-cli transaction calculate-min-fee \
     --tx-body-file ~/pool-keys/data/tx.tmp \
     --tx-in-count ${txcnt} \
@@ -116,24 +99,17 @@ fee=$(cardano-cli transaction calculate-min-fee \
     --byron-witness-count 0 \
     --protocol-params-file ~/pool-keys/data/protocol.json | awk '{ print $1 }')
 echo fee: $fee
+```
+TODO: Add a bit more to the fees ++
 
-
-
-
-##################################################################################
-Calculate your change output.
-##################################################################################
-
+## Calculate your change output.
+```
 txOut=$((${total_balance}-${fee}))
 echo txOut: ${txOut}
+```
 
-
-
-
-##################################################################################
-Build the transaction. 
-##################################################################################
-
+## Build the transaction. 
+```
 cardano-cli transaction build-raw \
     ${tx_in} \
     --tx-out $(cat ~/pool-keys/payment.addr)+${txOut} \
@@ -142,15 +118,13 @@ cardano-cli transaction build-raw \
     --certificate-file ~/pool-keys/data/pool-registration.cert \
     --certificate-file ~/pool-keys/data/delegation.cert \
     --out-file ~/pool-keys/data/tx.raw
+```
 
+***
 
-
-
-##################################################################################
-//air-gapped offline machine//
-Sign the transaction.
-##################################################################################
-
+# air-gapped machine
+## Sign the transaction.
+```
 cardano-cli transaction sign \
     --tx-body-file ~/pool-keys/data/tx.raw \
     --signing-key-file ~/pool-keys/payment.skey \
@@ -158,17 +132,13 @@ cardano-cli transaction sign \
     --signing-key-file ~/pool-keys/cold.skey \
     --mainnet \
     --out-file ~/pool-keys/data/tx.signed
-
-
-
-##################################################################################
-Send the transaction.
-##################################################################################
-
+```
+## Send the transaction.
+```
 cardano-cli transaction submit \
     --tx-file ~/pool-keys/data/tx.signed \
     --mainnet
-
+```
 
 
 
