@@ -29,7 +29,7 @@ cardano-cli node key-gen-KES \
 
 ***
 
-# ## AIR GAPPED
+# AIR GAPPED
 ## Set Poolkeys directory
 ```
 POOLKEYS=/home/cardano-node/pool-keys
