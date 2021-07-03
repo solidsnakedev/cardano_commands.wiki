@@ -1,10 +1,32 @@
-## Download last pool metadata
+# Requirements
+
+### Short gist url "extended metadata" in order to create "pool metadata"
+[git.io](https://git.io/)
 ```
-wget https://gist.githubusercontent.com/solidsnakedev/39678d4b04ebe937bfda50c7f3477382/raw/6876eec91ee605e8862314f14cfaff8cf7dd9d04/poolMetadata_1_2.json -O pool_Metadata.json
+https://gist.githubusercontent.com/solidsnakedev/01ffc1cca8179d4beb63b3525e7beafc/raw/d2f488e63c86b073d229dc206babc6f7b4dda61e/poolMetadata_extended_1_1.json
+```
+example
+```
+https://git.io/JnoRd
+```
+
+## Short gist url "pool metadata"
+[git.io](https://git.io/)
+```
+https://gist.githubusercontent.com/solidsnakedev/39678d4b04ebe937bfda50c7f3477382/raw/6876eec91ee605e8862314f14cfaff8cf7dd9d04/poolMetadata_1_2.json
+```
+example
+```
+https://git.io/Jno2R
+```
+
+## Download last "pool metadata"
+```
+wget https://git.io/Jno2R -O pool_Metadata.json
 ```
 ## Calculate the hash of your metadata file
 ```
-cardano-cli stake-pool metadata-hash --pool-metadata-file ~/pool-keys/data/pool_Metadata.json > pool_MetadataHash.txt
+cardano-cli stake-pool metadata-hash --pool-metadata-file ~/pool-keys/data/pool_Metadata.json > ~/pool-keys/data/pool_MetadataHash.txt
 ```
 
 ***
