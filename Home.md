@@ -1,4 +1,7 @@
-# Welcome to the cardano_commands wiki!
+# Welcome to the Cardano wiki!
 
 ## Install from source
-https://github.com/solidsnakedev/cardano_commands/wiki/Install-from-source
+[Follow this guide](https://github.com/solidsnakedev/cardano_commands/wiki/Install-from-sources)
+## Update Kes Keys
+[Follow this guide](https://github.com/solidsnakedev/cardano_commands/wiki/Update-KES-Keys)
+## 
