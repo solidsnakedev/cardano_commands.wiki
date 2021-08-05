@@ -91,7 +91,7 @@ cabal configure --with-compiler=ghc-8.10.4
 Note, that for a development build you can avoid installing the custom libsodium library and add the following lines to the local project file:
 ```
 echo "package cardano-crypto-praos" >>  cabal.project.local
-echo "  flags: -external-libsodium-vrf" >>  cabal.project.local
+echo "flags: -external-libsodium-vrf" >>  cabal.project.local
 ```
 
 ## Building and installing the node
