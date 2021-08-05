@@ -51,10 +51,11 @@ cabal --version
 ```
 ## Download and install the latest version of GHC:
 ```
-wget -O ghc.tar.xz -P $HOME/src https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
-tar -xf $HOME/src/ghc.tar.xz
-rm $HOME/src/ghc.tar.xz
-cd $HOME/src/ghc-8.10.4
+cd $HOME/src
+wget -O ghc.tar.xz https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
+tar -xf ghc.tar.xz
+rm ghc.tar.xz
+cd ghc-8.10.4
 ./configure
 sudo make install
 ```
