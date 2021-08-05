@@ -25,7 +25,7 @@ wget -O cabal.tar.xz https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/
 tar -xf cabal.tar.xz
 rm cabal.tar.xz
 mkdir -p ~/.local/bin
-mv ~/.local/bin/
+mv cabal ~/.local/bin/
 ```
 ## Verify that ~/.local/bin is in your PATH:
 ```
