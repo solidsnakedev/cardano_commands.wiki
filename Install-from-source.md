@@ -20,7 +20,8 @@ sudo apt-get install automake build-essential pkg-config libffi-dev libgmp-dev l
 ## Downloading, unpacking, installing, and updating Cabal
 Download the relevant `cabal-install` (version 3.4.0.0) binary from https://www.haskell.org/cabal/download.html
 ```
-wget -O cabal.tar.xz -P $HOME/src https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+cd $HOME/src
+wget -O cabal.tar.xz https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
 tar -xf cabal.tar.xz
 rm cabal.tar.xz
 mkdir -p ~/.local/bin
