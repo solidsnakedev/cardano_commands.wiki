@@ -26,7 +26,8 @@ echo $PATH
 ```
 If ~/.local/bin is not in the PATH, you need to add the following line to your .bashrc file
 ```
-export PATH="~/.local/bin:$PATH"
+echo PATH="$HOME/.local/bin:$PATH" >> $HOME/.bashrc
+
 ```
 and source the file:
 ```
