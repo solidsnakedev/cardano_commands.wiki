@@ -1,6 +1,7 @@
-## Create node folder
+## Create folders
 ```
 mkdir node
+mkdir src
 ```
 
 ## Make sure to download latest config files, double check telegram pin message
@@ -19,11 +20,11 @@ sudo apt-get install automake build-essential pkg-config libffi-dev libgmp-dev l
 ## Downloading, unpacking, installing, and updating Cabal
 Download the relevant `cabal-install` (version 3.4.0.0) binary from https://www.haskell.org/cabal/download.html
 ```
-wget https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
-tar -xf cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
-rm cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+wget -O cabal.tar.xz -P $HOME/src https://downloads.haskell.org/~cabal/cabal-install-3.4.0.0/cabal-install-3.4.0.0-x86_64-ubuntu-16.04.tar.xz
+tar -xf cabal.tar.xz
+rm cabal.tar.xz
 mkdir -p ~/.local/bin
-mv cabal ~/.local/bin/
+mv ~/.local/bin/
 ```
 ## Verify that ~/.local/bin is in your PATH:
 ```
@@ -50,16 +51,17 @@ cabal --version
 ```
 ## Download and install the latest version of GHC:
 ```
-wget https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
-tar -xf ghc-8.10.4-x86_64-deb9-linux.tar.xz
-rm ghc-8.10.4-x86_64-deb9-linux.tar.xz
-cd ghc-8.10.4
+wget -O ghc.tar.xz -P $HOME/src https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
+tar -xf $HOME/src/ghc.tar.xz
+rm $HOME/src/ghc.tar.xz
+cd $HOME/src/ghc-8.10.4
 ./configure
 sudo make install
 ```
 
 ## Download and install libsodium:
 ```
+cd $HOME/src
 git clone https://github.com/input-output-hk/libsodium
 cd libsodium
 git checkout 66f017f1
