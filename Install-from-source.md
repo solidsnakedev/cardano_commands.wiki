@@ -27,6 +27,8 @@ echo $PATH
 If ~/.local/bin is not in the PATH, you need to add the following line to your .bashrc file
 ```
 echo PATH="$HOME/.local/bin:$PATH" >> $HOME/.bashrc
+echo export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH" >> $HOME/.bashrc
+echo export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH" >> $HOME/.bashrc
 
 ```
 and source the file:
@@ -60,11 +62,6 @@ git checkout 66f017f1
 ./configure
 make
 sudo make install
-```
-## Add the following to your .bashrc file and source it:
-```
-echo export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH" >> $HOME/.bashrc
-echo export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH" >> $HOME/.bashrc
 ```
 
 ## Download the Cardano node sources:
