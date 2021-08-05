@@ -71,21 +71,24 @@ make
 sudo make install
 ```
 
+## Change the working directory to the downloaded source code folder:
+```
+cd $HOME/src
+```
+
 ## Download the Cardano node sources:
 ```
 git clone https://github.com/input-output-hk/cardano-node.git
 ```
 
-## Change the working directory to the downloaded source code folder:
-```
-cd cardano-node
-```
 ## Check out the latest version of cardano-node 
 (choose the tag with the highest version number: TAGGED-VERSION):
 ```
+cd cardano-node
+TAG_VERSION=1.27.0
 git fetch --all --recurse-submodules --tags
 git tag
-git checkout tags/<TAGGED VERSION>
+git checkout tags/${TAG_VERSION}
 ```
 ## Configuring the build options
 We explicitly use the GHC version that we installed earlier. This avoids defaulting to a system version of GHC that might be older than the one you have installed.
