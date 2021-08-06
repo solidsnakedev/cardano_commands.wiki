@@ -1,14 +1,37 @@
-## Create EnviromentFiles
+## Create Start Script
 ```
-cat > $HOME/node/cardano-node.service << EOF
+cat > $HOME/node/start-cardano-node.sh << EOF
+#!/bin/bash
 HOSTADDR="0.0.0.0"
 PORT="3000"
-TOPOLOGY="home/cardano/node/mainnet-topology.json"
-CONFIG="/home/cardano/node/mainnet-config.json"
-DBPATH="home/cardano/node/db"
-SOCKETPATH="home/cardano/node/db/node.socket"
-NODECERT="/home/cardano/pool-keys/node.cert"
-KESKEY="/home/cardano/pool-keys/kes.skey"
-VRFKEY="/home/cardano/pool-keys/vrf.skey"
+TOPOLOGY="\$HOME/node/mainnet-topology.json"
+CONFIG="\$HOME/node/mainnet-config.json"
+DBPATH="\$HOME/node/db"
+SOCKETPATH="\$HOME/node/db/node.socket"
+NODECERT="\$HOME/pool-keys/node.cert"
+KESKEY="\$HOME/pool-keys/kes.skey"
+VRFKEY="\$HOME/pool-keys/vrf.skey"
+
+echo -e "TOPOLOGY: \$TOPOLOGY\n" \\
+        "CONFIG: \$CONFIG\n" \\
+        "DBPATH: \$DBPATH\n" \\
+        "SOCKETPATH: \$SOCKETPATH\n" \\
+        "NODECERT: \$NODECERT\n" \\
+        "KESKEY: \$KESKEY\n" \\
+        "VRFKEY: \$VRFKEY"
+    
+cardano-node run    --topology $TOPOLOGY \\
+                    --database-path $DBPATH \\
+                    --socket-path $SOCKETPATH \\
+                    --host-addr $HOSTADDR \\
+                    --port $PORT \\
+                    --config $CONFIG \\
+                    --shelley-kes-key $KESKEY \\
+                    --shelley-vrf-key $VRFKEY \\
+                    --shelley-operational-certificate $NODECERT    
 EOF
+```
+Give Permission to execute
+```
+chmod +x $HOME/node/start-cardano-node.sh
 ```
