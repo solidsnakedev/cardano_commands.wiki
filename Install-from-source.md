@@ -111,8 +111,8 @@ cabal build all
 
 ## Install the newly built node and CLI commands to the ~/.local/bin directory:
 ```
-sudo cp $(find ~/cardano-node/dist-newstyle/build -type f -name "cardano-cli") ~/.local/bin/cardano-cli
+sudo cp $(find $HOME/src/cardano-node/dist-newstyle/build -type f -name "cardano-cli") ~/.local/bin/cardano-cli
 ```
 ```
-sudo cp $(find ~/cardano-node/dist-newstyle/build -type f -name "cardano-node") ~/.local/bin/cardano-node
+sudo cp $(find $HOME/src/cardano-node/dist-newstyle/build -type f -name "cardano-node") ~/.local/bin/cardano-node
 ```
