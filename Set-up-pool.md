@@ -1,3 +1,9 @@
+## Download Config files
+
+
+## Modify TraceBlockFetchDecisions
+sed -i 's/\"TraceBlockFetchDecisions\": false/\"TraceBlockFetchDecisions\": true/' $HOME/node/mainnet-config.json
+
 ## Create Start Script
 ```
 cat > $HOME/node/start-cardano-node.sh << EOF
