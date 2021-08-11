@@ -26,13 +26,13 @@ cardano-cli node key-gen-KES \
  --verification-key-file kes.vkey \
  --signing-key-file kes.skey
 ```
-
+Copy kes.vkey to Air Gapped Node
 ***
 
-# AIR GAPPED
+# AIR GAPPED NODE
 ## Set Poolkeys directory
 ```
-POOLKEYS=/home/cardano-node/pool-keys
+POOLKEYS=/home/amnesia/pool-keys
 ```
 ## Set proper rights
 ```
