@@ -16,7 +16,7 @@ sed -i 's/\"TraceBlockFetchDecisions\": false/\"TraceBlockFetchDecisions\": true
 cat > $HOME/node/start-cardano-node.sh << EOF
 #!/bin/bash
 HOSTADDR="0.0.0.0"
-PORT="3000"
+PORT="6000"
 TOPOLOGY="\$HOME/node/mainnet-topology.json"
 CONFIG="\$HOME/node/mainnet-config.json"
 DBPATH="\$HOME/node/db"
@@ -33,15 +33,15 @@ echo -e "TOPOLOGY: \$TOPOLOGY\n" \\
         "KESKEY: \$KESKEY\n" \\
         "VRFKEY: \$VRFKEY"
     
-cardano-node run    --topology $TOPOLOGY \\
-                    --database-path $DBPATH \\
-                    --socket-path $SOCKETPATH \\
-                    --host-addr $HOSTADDR \\
-                    --port $PORT \\
-                    --config $CONFIG \\
-                    --shelley-kes-key $KESKEY \\
-                    --shelley-vrf-key $VRFKEY \\
-                    --shelley-operational-certificate $NODECERT    
+\$HOME/.local/bin/cardano-node run    --topology \$TOPOLOGY \\
+                    --database-path \$DBPATH \\
+                    --socket-path \$SOCKETPATH \\
+                    --host-addr \$HOSTADDR \\
+                    --port \$PORT \\
+                    --config \$CONFIG \\
+#                    --shelley-kes-key \$KESKEY \\
+#                    --shelley-vrf-key \$VRFKEY \\
+#                    --shelley-operational-certificate \$NODECERT    
 EOF
 ```
 Give Permission to execute
