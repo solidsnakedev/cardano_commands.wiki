@@ -46,6 +46,9 @@ cardano-cli node issue-op-cert \
 --operational-certificate-issue-counter $POOLKEYS/cold.counter \
 --kes-period ### \
 --out-file $POOLKEYS/data/node.cert
+
+### Save cold.counter
+
 ```
 ## Set proper rights
 ```
