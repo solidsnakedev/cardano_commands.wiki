@@ -81,24 +81,13 @@ source $HOME/.bashrc
 ```
 
 # Create Topology
+## Block producer
 ```
-cat > \$HOME/node/mainnet-topology.json << EOF 
+cat > $HOME/node/mainnet-topology.json << EOF
 {
   "Producers": [
     {
-      "addr": "relays-new.cardano-mainnet.iohk.io",
-      "port": 3001,
-      "valency": 2
-    }
-,
-    {
-      "addr": "35.193.171.154",
-      "port": 3000,
-      "valency": 1
-    }
-,
-    {
-      "addr": "35.209.162.106",
+      "addr": "35.212.194.192",
       "port": 3001,
       "valency": 1
     }
