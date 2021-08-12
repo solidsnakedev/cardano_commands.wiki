@@ -11,7 +11,8 @@ wget -P $HOME/node https://hydra.iohk.io/build/6510764/download/1/mainnet-alonzo
 sed -i 's/\"TraceBlockFetchDecisions\": false/\"TraceBlockFetchDecisions\": true/' $HOME/node/mainnet-config.json
 ```
 
-## Create Start Script
+## Startup Script
+### Blockproducer
 ```
 cat > $HOME/node/start-cardano-node.sh << EOF
 #!/bin/bash
@@ -39,16 +40,41 @@ echo -e "TOPOLOGY: \$TOPOLOGY\n" \\
                     --host-addr \$HOSTADDR \\
                     --port \$PORT \\
                     --config \$CONFIG \\
-#                    --shelley-kes-key \$KESKEY \\
-#                    --shelley-vrf-key \$VRFKEY \\
-#                    --shelley-operational-certificate \$NODECERT    
+                    --shelley-kes-key \$KESKEY \\
+                    --shelley-vrf-key \$VRFKEY \\
+                    --shelley-operational-certificate \$NODECERT    
 EOF
 ```
-Give Permission to execute
+### Relay
+```
+cat > $HOME/node/start-cardano-node.sh << EOF
+#!/bin/bash
+HOSTADDR="0.0.0.0"
+PORT="6000"
+TOPOLOGY="\$HOME/node/mainnet-topology.json"
+CONFIG="\$HOME/node/mainnet-config.json"
+DBPATH="\$HOME/node/db"
+SOCKETPATH="\$HOME/node/db/node.socket"
+
+echo -e "TOPOLOGY: \$TOPOLOGY\n" \\
+        "CONFIG: \$CONFIG\n" \\
+        "DBPATH: \$DBPATH\n" \\
+        "SOCKETPATH: \$SOCKETPATH\n" \\
+    
+\$HOME/.local/bin/cardano-node run --topology \$TOPOLOGY \\
+                    --database-path \$DBPATH \\
+                    --socket-path \$SOCKETPATH \\
+                    --host-addr \$HOSTADDR \\
+                    --port \$PORT \\
+                    --config \$CONFIG \\
+EOF
+```
+
+### Give Permission to execute
 ```
 chmod +x $HOME/node/start-cardano-node.sh
 ```
-# Create service
+## Create service
 ```
 cat > $HOME/node/cardano-node.service << EOF
 [Unit]
@@ -74,14 +100,14 @@ sudo systemctl daemon-reload
 sudo systemctl enable cardano-node
 sudo systemctl status cardano-node
 ```
-# Update .bashrc
+## Update .bashrc
 ```
-echo export CARDANO_NODE_SOCKET_PATH="$HOME/node/db/socket" >> $HOME/.bashrc
+echo export CARDANO_NODE_SOCKET_PATH="$HOME/node/db/node.socket" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
-# Create Topology
-## Block producer
+## Create Topology
+### Block producer
 ```
 cat > $HOME/node/mainnet-topology.json << EOF
 {
@@ -95,3 +121,21 @@ cat > $HOME/node/mainnet-topology.json << EOF
 }
 EOF
 ```
+
+### Relay
+{
+  "Producers": [
+    {
+      "addr": "relays-new.cardano-mainnet.iohk.io",
+      "port": 3001,
+      "valency": 2
+    }
+,
+    {
+      "addr": "194.163.158.69",
+      "port": 6000,
+      "valency": 1
+    }
+  ]
+}
+
