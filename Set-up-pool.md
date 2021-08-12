@@ -74,7 +74,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable cardano-node
 sudo systemctl status cardano-node
 ```
-
+# Update .bashrc
+echo export CARDANO_NODE_SOCKET_PATH="$HOME/node/db/socket" >> $HOME/.bashrc
+source $HOME/.bashrc
 
 
 # Create Topology
