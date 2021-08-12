@@ -48,6 +48,34 @@ Give Permission to execute
 ```
 chmod +x $HOME/node/start-cardano-node.sh
 ```
+# Create service
+```
+cat > $HOME/node/cardano-node.service << EOF
+[Unit]
+Description     = Cardano node service
+Wants           = network-online.target
+After           = network-online.target 
+[Service]
+User=cardano
+Type=simple
+WorkingDirectory=/home/cardano/.local/bin
+ExecStart=/home/cardano/node/start-cardano-node.sh
+SyslogIdentifier=cardano-node
+LimitNOFILE=32768
+Restart=on-failure
+RestartSec=15s
+[Install]
+WantedBy=multi-user.target
+EOF
+```
+```
+sudo mv $HOME/node/cardano-node.service /etc/systemd/system
+sudo systemctl daemon-reload
+sudo systemctl enable cardano-node
+sudo systemctl status cardano-node
+```
+
+
 
 # Create Topology
 ```
