@@ -32,6 +32,11 @@ wget -P $HOME/node https://hydra.iohk.io/build/7189190/download/1/mainnet-alonzo
 ```
 sed -i 's/\"TraceBlockFetchDecisions\": false/\"TraceBlockFetchDecisions\": true/' $HOME/node/mainnet-config.json
 ```
+## Modify Prometheus
+```
+sed -i 's/\"127.0.0.1\"/\"0.0.0.0\"/' $HOME/node/mainnet-config.json
+```
+
 
 ## Startup Script
 ### Blockproducer
