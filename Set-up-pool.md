@@ -1,3 +1,17 @@
+## Create user
+```
+adduser cardano
+adduser cardano sudo
+```
+
+## SSH Settings
+```
+sudo sed -i 's/ChallengeResponseAuthentication yes/ChallengeResponseAuthentication no/' /etc/ssh/sshd_config
+sudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config    
+sudo sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config    
+sudo sed -i 's/#PermitEmptyPasswords no/PermitEmptyPasswords no/' /etc/ssh/sshd_config    
+```
+
 ## Download Config files
 ```
 wget -P $HOME/node https://hydra.iohk.io/build/6510764/download/1/mainnet-config.json
