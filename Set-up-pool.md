@@ -124,6 +124,7 @@ EOF
 
 ### Relay
 ```
+cat > $HOME/node/mainnet-topology.json << EOF
 {
   "Producers": [
     {
@@ -139,4 +140,5 @@ EOF
     }
   ]
 }
+EOF
 ```
