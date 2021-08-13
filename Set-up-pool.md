@@ -11,6 +11,14 @@ sudo sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/
 sudo sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config    
 sudo sed -i 's/#PermitEmptyPasswords no/PermitEmptyPasswords no/' /etc/ssh/sshd_config    
 ```
+## Validate settings
+```
+sudo sshd -t
+```
+## Reload Settings
+```
+sudo service sshd reload
+```
 
 ## Download Config files
 ```
