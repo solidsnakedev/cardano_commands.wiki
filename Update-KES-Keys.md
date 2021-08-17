@@ -3,6 +3,7 @@
 
 ```
 NODE_HOME=/home/cardano/node
+POOL_KEYS=/home/cardano/pool-keys
 ```
 ## Query slot number
 ```
@@ -20,7 +21,7 @@ echo startKesPeriod: ${startKesPeriod}
 ```
 ## Generate KES Keys
 ```
-cd /home/cardano/pool-keys
+cd $POOL_KEYS
 
 cardano-cli node key-gen-KES \
  --verification-key-file kes.vkey \
