@@ -140,7 +140,7 @@ cat > $HOME/node/mainnet-topology.json << EOF
 {
   "Producers": [
     {
-      "addr": "35.212.194.192",
+      "addr": "x.x.x.x", Relay IP Address
       "port": 3001,
       "valency": 1
     }
@@ -161,7 +161,7 @@ cat > $HOME/node/mainnet-topology.json << EOF
     }
 ,
     {
-      "addr": "194.163.158.69",
+      "addr": "x.x.x.x", # Block producer IP Address
       "port": 6000,
       "valency": 1
     }
