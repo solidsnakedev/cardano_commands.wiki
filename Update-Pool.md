@@ -43,10 +43,8 @@ cardano-cli stake-pool registration-certificate \
 --pool-reward-account-verification-key-file ~/pool-keys/stake.vkey \
 --pool-owner-stake-verification-key-file ~/pool-keys/stake.vkey \
 --mainnet \
---pool-relay-ipv4 35.209.162.106 \
---pool-relay-port 3001 \
---pool-relay-ipv4 35.212.194.192 \
---pool-relay-port 3001 \
+--pool-relay-ipv4 194.163.164.5 \
+--pool-relay-port 6000 \
 --metadata-url https://git.io/Jno2R \
 --metadata-hash $(cat ~/pool-keys/data/pool_MetadataHash.txt) \
 --out-file ~/pool-keys/data/pool-registration.cert
