@@ -156,7 +156,7 @@ cat > $HOME/node/mainnet-topology.json << EOF
   "Producers": [
     {
       "addr": "relays-new.cardano-mainnet.iohk.io",
-      "port": 3001,
+      "port": 6000,
       "valency": 2
     }
 ,
