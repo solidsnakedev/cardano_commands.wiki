@@ -22,10 +22,11 @@ sudo service sshd reload
 
 ## Download Config files
 ```
-wget -P $HOME/node https://hydra.iohk.io/build/7189190/download/1/mainnet-config.json
-wget -P $HOME/node https://hydra.iohk.io/build/7189190/download/1/mainnet-byron-genesis.json
-wget -P $HOME/node https://hydra.iohk.io/build/7189190/download/1/mainnet-shelley-genesis.json
-wget -P $HOME/node https://hydra.iohk.io/build/7189190/download/1/mainnet-alonzo-genesis.json
+wget -P $HOME/node https://hydra.iohk.io/build/7416228/download/1/mainnet-config.json
+wget -P $HOME/node https://hydra.iohk.io/build/7416228/download/1/mainnet-byron-genesis.json
+wget -P $HOME/node https://hydra.iohk.io/build/7416228/download/1/mainnet-shelley-genesis.json
+wget -P $HOME/node https://hydra.iohk.io/build/7416228/download/1/mainnet-alonzo-genesis.json
+
 ```
 
 ## Modify TraceBlockFetchDecisions
