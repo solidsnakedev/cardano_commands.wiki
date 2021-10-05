@@ -86,7 +86,7 @@ git clone https://github.com/input-output-hk/cardano-node.git
 ## Check out the latest version of cardano-node 
 (choose the tag with the highest version number: TAGGED-VERSION):
 ```
-TAG_VERSION=1.27.0
+TAG_VERSION=1.30.1
 cd cardano-node
 git fetch --all --recurse-submodules --tags
 git tag
