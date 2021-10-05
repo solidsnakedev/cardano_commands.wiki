@@ -90,7 +90,7 @@ TAG_VERSION=1.30.1
 cd cardano-node
 git fetch --all --recurse-submodules --tags
 git tag
-git checkout tags/${TAG_VERSION}
+git checkout tags/$TAG_VERSION
 ```
 ## Configuring the build options
 We explicitly use the GHC version that we installed earlier. This avoids defaulting to a system version of GHC that might be older than the one you have installed.
