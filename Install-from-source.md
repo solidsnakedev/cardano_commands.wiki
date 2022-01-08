@@ -52,13 +52,12 @@ cabal --version
 ```
 ## Download and install the latest version of GHC:
 ```
-cd $HOME/src
-wget -O ghc.tar.xz https://downloads.haskell.org/ghc/8.10.4/ghc-8.10.4-x86_64-deb9-linux.tar.xz
-tar -xf ghc.tar.xz
-rm ghc.tar.xz
-cd ghc-8.10.4
-./configure
-sudo make install
+curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
+source .
+ghcup install ghc 8.10.7
+ghcup install cabal 3.4.0.0
+ghcup set ghc 8.10.7
+ghcup set cabal 3.4.0.0
 ```
 
 ## Download and install libsodium:
