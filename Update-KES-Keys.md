@@ -46,3 +46,8 @@ cardano-cli node issue-op-cert \
 ```
 ### Save cold.counter
 
+## Verify Kes info
+```
+cardano-cli query kes-period-info --mainnet  --op-cert-file ~/pool-keys/node.cert
+```
+
