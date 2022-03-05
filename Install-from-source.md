@@ -115,3 +115,29 @@ sudo cp $(find $HOME/src/cardano-node/dist-newstyle/build -type f -name "cardano
 ```
 sudo cp $(find $HOME/src/cardano-node/dist-newstyle/build -type f -name "cardano-node" | grep $TAG_VERSION) ~/.local/bin/cardano-node
 ```
+
+## Copy to external machine
+```
+scp /home/cardano/.local/bin/cardano-* "IP Address":/home/cardano
+```
+## Copy to /.local/bin
+```
+cp cardano-* ~/.local/bin/
+```
+## Verify new version
+```
+cardano-cli --version && cardano-node --version
+```
+
+## Run node 
+```
+sudo systemctl start cardano-node.service 
+```
+
+## Follow startup process
+```
+journalctl -f -t cardano-node
+```
+
+
+
