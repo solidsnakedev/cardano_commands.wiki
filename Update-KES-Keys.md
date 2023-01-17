@@ -2,8 +2,9 @@
 ## Set cardano home
 
 ```
-NODE_HOME=/home/cardano/node
-POOL_KEYS=/home/cardano/pool-keys
+NODE_HOME=/node
+POOL_KEYS=${NODE_HOME}/pool-keys
+CONFIGURATION=${NODE_HOME}/configuration
 ```
 ## Query slot number
 ```
@@ -11,7 +12,7 @@ slotNo=$(cardano-cli query tip --mainnet | jq -r '.slot')
 ```
 ## Get Slots per KESPeriod from genesis
 ```
-slotsPerKESPeriod=$(cat $NODE_HOME/mainnet-shelley-genesis.json | jq -r '.slotsPerKESPeriod')
+slotsPerKESPeriod=$(cat ${CONFIGURATION}/shelley-genesis.json | jq -r '.slotsPerKESPeriod')
 ```
 ## Calculate KES Period
 ```
@@ -27,14 +28,15 @@ cardano-cli node key-gen-KES \
  --verification-key-file kes.vkey \
  --signing-key-file kes.skey
 ```
-Copy kes.vkey to Air Gapped Node
-***
+## Copy `kes.vkey` to Air Gapped Node
 
 # AIR GAPPED NODE
 ## Set Poolkeys directory
 ```
 POOLKEYS=/home/amnesia/pool-keys
 ```
+## Copy cold keys to `POOLKEYS` directory
+
 ## Generate operational certificate (node cert)
 ```
 cardano-cli node issue-op-cert \
@@ -44,10 +46,10 @@ cardano-cli node issue-op-cert \
 --kes-period ### \
 --out-file $POOLKEYS/data/node.cert
 ```
-### Save cold.counter
+## Save new `cold.counter` to cold storage
 
-## Verify Kes info
+## Verify Kes info in block producer node
 ```
-cardano-cli query kes-period-info --mainnet  --op-cert-file ~/pool-keys/node.cert
+cardano-cli query kes-period-info --mainnet  --op-cert-file ${POOL_KEYS}/node.cert
 ```
 
