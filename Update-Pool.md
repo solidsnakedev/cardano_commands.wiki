@@ -22,7 +22,7 @@ https://tinyurl.com/565t4cb4
 
 ## Download last "pool metadata"
 ```
-wget https://git.io/Jno2R -O pool_Metadata.json
+wget https://tinyurl.com/565t4cb4 -O pool_Metadata.json
 ```
 ## Calculate the hash of your metadata file
 ```
