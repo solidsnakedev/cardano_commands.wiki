@@ -45,7 +45,7 @@ cardano-cli stake-pool registration-certificate \
 --mainnet \
 --pool-relay-ipv4 194.163.164.5 \
 --pool-relay-port 6000 \
---metadata-url https://git.io/Jno2R \
+--metadata-url https://tinyurl.com/565t4cb4 \
 --metadata-hash $(cat ~/pool-keys/data/pool_MetadataHash.txt) \
 --out-file ~/pool-keys/data/pool-registration.cert
 ```
