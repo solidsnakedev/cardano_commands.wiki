@@ -3,21 +3,21 @@
 ### Short gist url "extended metadata" in order to create "pool metadata"
 [git.io](https://git.io/)
 ```
-https://gist.githubusercontent.com/solidsnakedev/01ffc1cca8179d4beb63b3525e7beafc/raw/d2f488e63c86b073d229dc206babc6f7b4dda61e/poolMetadata_extended_1_1.json
+https://gist.githubusercontent.com/solidsnakedev/50de564a29fd2515572b40a183e3d60a/raw/d8d584352fe9788b4f5c4c776ec5477cfa290725/poolMetadata_extended.json
 ```
 example
 ```
-https://git.io/JnoRd
+"https://tinyurl.com/mt523a4v
 ```
 
 ## Short gist url "pool metadata"
 [git.io](https://git.io/)
 ```
-https://gist.githubusercontent.com/solidsnakedev/39678d4b04ebe937bfda50c7f3477382/raw/6876eec91ee605e8862314f14cfaff8cf7dd9d04/poolMetadata_1_2.json
+https://gist.githubusercontent.com/solidsnakedev/dd848b3dec4f24c0d26956b31f651a1e/raw/90f8f711fbb6643f128f77622be87931cbf88816/poolMetadata.json
 ```
 example
 ```
-https://git.io/Jno2R
+https://tinyurl.com/565t4cb4
 ```
 
 ## Download last "pool metadata"
