@@ -1,7 +1,7 @@
 # Requirements
 
 ### Short gist url "extended metadata" in order to create "pool metadata"
-[git.io](https://git.io/)
+https://tinyurl.com/app
 ```
 https://gist.githubusercontent.com/solidsnakedev/50de564a29fd2515572b40a183e3d60a/raw/d8d584352fe9788b4f5c4c776ec5477cfa290725/poolMetadata_extended.json
 ```
@@ -11,7 +11,7 @@ example
 ```
 
 ## Short gist url "pool metadata"
-[git.io](https://git.io/)
+https://tinyurl.com/app
 ```
 https://gist.githubusercontent.com/solidsnakedev/dd848b3dec4f24c0d26956b31f651a1e/raw/90f8f711fbb6643f128f77622be87931cbf88816/poolMetadata.json
 ```
