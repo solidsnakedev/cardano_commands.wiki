@@ -22,7 +22,7 @@ https://tinyurl.com/565t4cb4
 
 ## Download last "pool metadata"
 ```
-wget https://tinyurl.com/565t4cb4 -O pool_Metadata.json
+wget https://tinyurl.com/374j2z64 -O pool_Metadata.json
 ```
 ## Calculate the hash of your metadata file
 ```
@@ -45,7 +45,7 @@ cardano-cli stake-pool registration-certificate \
 --mainnet \
 --pool-relay-ipv4 194.163.164.5 \
 --pool-relay-port 6000 \
---metadata-url https://tinyurl.com/565t4cb4 \
+--metadata-url https://tinyurl.com/374j2z64 \
 --metadata-hash $(cat ~/pool-keys/data/pool_MetadataHash.txt) \
 --out-file ~/pool-keys/data/pool-registration.cert
 ```
