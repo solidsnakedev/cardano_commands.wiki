@@ -72,7 +72,10 @@ fee=$(cardano-cli transaction calculate-min-fee \
     --protocol-params-file ${DATA}/protocol.json | awk '{ print $1 }')
 echo fee: $fee
 ```
-
+```
+fee=$((fee + 100000))
+echo fee: $fee
+```
 ```
 txOut=$((${total_balance}-${stakeAddressDeposit}-${fee}))
 echo Change Output: ${txOut}
