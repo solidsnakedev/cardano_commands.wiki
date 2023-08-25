@@ -27,9 +27,15 @@ cardano-cli stake-pool metadata-hash --pool-metadata-file ${DATA}/pool_Metadata.
 
 # Air-gapped machine
 ## Update the below registration-certificate
+```
 PLEDGE=100000000000
+```
+```
 COST=340000000
+```
+```
 MARGIN=0.019
+```
 
 ```
 RELAY=194.163.164.5
