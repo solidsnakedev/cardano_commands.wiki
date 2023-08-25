@@ -1,61 +1,62 @@
 # Requirements
 
-### Short gist url "extended metadata" in order to create "pool metadata"
-https://tinyurl.com/app
 ```
-https://gist.githubusercontent.com/solidsnakedev/50de564a29fd2515572b40a183e3d60a/raw/d8d584352fe9788b4f5c4c776ec5477cfa290725/poolMetadata_extended.json
-```
-example
-```
-"https://tinyurl.com/mt523a4v
+NODE_HOME=...
 ```
 
-## Short gist url "pool metadata"
-https://tinyurl.com/app
 ```
-https://gist.githubusercontent.com/solidsnakedev/dd848b3dec4f24c0d26956b31f651a1e/raw/90f8f711fbb6643f128f77622be87931cbf88816/poolMetadata.json
+POOL_KEYS=${NODE_HOME}/pool-keys
 ```
-example
 ```
-https://tinyurl.com/565t4cb4
+DATA=${POOL_KEYS}/data
 ```
 
 ## Download last "pool metadata"
 ```
-wget https://tinyurl.com/374j2z64 -O pool_Metadata.json
+URL_METADATA=https://solidsnakedev.github.io/poolMetadata.json
+```
+```
+wget ${URL_METADATA} -O ${DATA}/pool_Metadata.json
 ```
 ## Calculate the hash of your metadata file
 ```
-cardano-cli stake-pool metadata-hash --pool-metadata-file ~/pool-keys/data/pool_Metadata.json > ~/pool-keys/data/pool_MetadataHash.txt
+cardano-cli stake-pool metadata-hash --pool-metadata-file ${DATA}/pool_Metadata.json > ${DATA}/pool_MetadataHash.txt
 ```
 
 ***
 
 # Air-gapped machine
 ## Update the below registration-certificate
+PLEDGE=100000000000
+COST=340000000
+MARGIN=0.019
+
+```
+RELAY=194.163.164.5
+```
 ```
 cardano-cli stake-pool registration-certificate \
---cold-verification-key-file ~/pool-keys/cold.vkey \
---vrf-verification-key-file ~/pool-keys/vrf.vkey \
---pool-pledge 100000000000 \
---pool-cost 340000000 \
---pool-margin 0.019 \
---pool-reward-account-verification-key-file ~/pool-keys/stake.vkey \
---pool-owner-stake-verification-key-file ~/pool-keys/stake.vkey \
+--cold-verification-key-file ${POOL_KEYS}/cold.vkey \
+--vrf-verification-key-file ${POOL_KEYS}/vrf.vkey \
+--pool-pledge ${PLEDGE} \
+--pool-cost ${COST} \
+--pool-margin ${MARGIN} \
+--pool-reward-account-verification-key-file ${POOL_KEYS}/stake.vkey \
+--pool-owner-stake-verification-key-file ${POOL_KEYS}/stake.vkey \
 --mainnet \
---pool-relay-ipv4 194.163.164.5 \
+--pool-relay-ipv4 ${RELAY} \
 --pool-relay-port 6000 \
---metadata-url https://tinyurl.com/374j2z64 \
---metadata-hash $(cat ~/pool-keys/data/pool_MetadataHash.txt) \
---out-file ~/pool-keys/data/pool-registration.cert
+--metadata-url ${URL_METADATA} \
+--metadata-hash $(cat ${DATA}/pool_MetadataHash.txt) \
+--out-file ${DATA}/pool-registration.cert
 ```
 
 ## To honor your pledge, create a delegation certificate:
 ```
 cardano-cli stake-address delegation-certificate \
---stake-verification-key-file ~/pool-keys/stake.vkey \
---cold-verification-key-file ~/pool-keys/cold.vkey \
---out-file ~/pool-keys/data/delegation.cert
+--stake-verification-key-file ${POOL_KEYS}/stake.vkey \
+--cold-verification-key-file ${POOL_KEYS}/cold.vkey \
+--out-file ${DATA}/delegation.cert
 ```
 
 ***
@@ -70,12 +71,12 @@ echo Current Slot: $currentSlot
 ## Find your balance and UTXOs.
 ```
 cardano-cli query utxo \
-    --address $(cat ~/pool-keys/payment.addr) \
-    --mainnet > ~/pool-keys/data/fullUtxo.out
+    --address $(cat ${POOL_KEYS}/payment.addr) \
+    --mainnet > ${DATA}/fullUtxo.out
 
-tail -n +3 ~/pool-keys/data/fullUtxo.out | sort -k3 -nr > ~/pool-keys/data/balance.out
+tail -n +3 ${DATA}/fullUtxo.out | sort -k3 -nr > ${DATA}/balance.out
 
-cat ~/pool-keys/data/balance.out
+cat ${DATA}/balance.out
 
 tx_in=""
 total_balance=0
@@ -87,8 +88,8 @@ while read -r utxo; do
     echo TxHash: ${in_addr}#${idx}
     echo ADA: ${utxo_balance}
     tx_in="${tx_in} --tx-in ${in_addr}#${idx}"
-done < ~/pool-keys/data/balance.out
-txcnt=$(cat ~/pool-keys/data/balance.out | wc -l)
+done < ${DATA}/balance.out
+txcnt=$(cat ${DATA}/balance.out | wc -l)
 echo Total ADA balance: ${total_balance}
 echo Number of UTXOs: ${txcnt}
 ```
@@ -97,39 +98,40 @@ echo Number of UTXOs: ${txcnt}
 ```
 cardano-cli transaction build-raw \
     ${tx_in} \
-    --tx-out $(cat ~/pool-keys/payment.addr)+${total_balance} \
+    --tx-out $(cat ${POOL_KEYS}/payment.addr)+${total_balance} \
     --invalid-hereafter $(( ${currentSlot} + 10000)) \
     --fee 0 \
-    --certificate-file ~/pool-keys/data/pool-registration.cert \
-    --certificate-file ~/pool-keys/data/delegation.cert \
-    --out-file ~/pool-keys/data/tx.tmp
+    --certificate-file ${DATA}/pool-registration.cert \
+    --certificate-file ${DATA}/delegation.cert \
+    --out-file ${DATA}/tx.tmp
 ```
 
 ## Get protocol parameters
 ```
 cardano-cli query protocol-parameters \
   --mainnet \
-  --out-file ~/pool-keys/data/protocol.json
+  --out-file ${DATA}/protocol.json
 ```
 
 ## Calculate the minimum fee:
 ```
 fee=$(cardano-cli transaction calculate-min-fee \
-    --tx-body-file ~/pool-keys/data/tx.tmp \
+    --tx-body-file ${DATA}/tx.tmp \
     --tx-in-count ${txcnt} \
     --tx-out-count 1 \
     --mainnet \
     --witness-count 1 \
     --byron-witness-count 0 \
-    --protocol-params-file ~/pool-keys/data/protocol.json | awk '{ print $1 }')
+    --protocol-params-file ${DATA}/protocol.json | awk '{ print $1 }')
 echo fee: $fee
 ```
+Add a bit more to the fees ++
+
 ```
-fee=$((fee + 100))
+fee=$((fee + 100000))
 echo fee: $fee
 ```
 
-TODO: Add a bit more to the fees ++
 
 ## Calculate your change output.
 ```
@@ -141,12 +143,12 @@ echo txOut: ${txOut}
 ```
 cardano-cli transaction build-raw \
     ${tx_in} \
-    --tx-out $(cat ~/pool-keys/payment.addr)+${txOut} \
+    --tx-out $(cat ${POOL_KEYS}/payment.addr)+${txOut} \
     --invalid-hereafter $(( ${currentSlot} + 10000)) \
     --fee ${fee} \
-    --certificate-file ~/pool-keys/data/pool-registration.cert \
-    --certificate-file ~/pool-keys/data/delegation.cert \
-    --out-file ~/pool-keys/data/tx.raw
+    --certificate-file ${DATA}/pool-registration.cert \
+    --certificate-file ${DATA}/delegation.cert \
+    --out-file ${DATA}/tx.raw
 ```
 
 ***
@@ -155,12 +157,12 @@ cardano-cli transaction build-raw \
 ## Sign the transaction.
 ```
 cardano-cli transaction sign \
-    --tx-body-file ~/pool-keys/data/tx.raw \
-    --signing-key-file ~/pool-keys/payment.skey \
-    --signing-key-file ~/pool-keys/stake.skey \
-    --signing-key-file ~/pool-keys/cold.skey \
+    --tx-body-file ${DATA}/tx.raw \
+    --signing-key-file ${POOL_KEYS}/payment.skey \
+    --signing-key-file ${POOL_KEYS}/stake.skey \
+    --signing-key-file ${POOL_KEYS}/cold.skey \
     --mainnet \
-    --out-file ~/pool-keys/data/tx.signed
+    --out-file ${DATA}/tx.signed
 ```
 
 ***
@@ -169,7 +171,7 @@ cardano-cli transaction sign \
 ## Send the transaction.
 ```
 cardano-cli transaction submit \
-    --tx-file ~/pool-keys/data/tx.signed \
+    --tx-file ${DATA}/tx.signed \
     --mainnet
 ```
 
