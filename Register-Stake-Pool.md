@@ -133,7 +133,7 @@ fee=$(cardano-cli transaction calculate-min-fee \
     --tx-in-count ${txcnt} \
     --tx-out-count 1 \
     --mainnet \
-    --witness-count 1 \
+    --witness-count 3 \
     --byron-witness-count 0 \
     --protocol-params-file ${DATA}/protocol.json | awk '{ print $1 }')
 echo fee: $fee
