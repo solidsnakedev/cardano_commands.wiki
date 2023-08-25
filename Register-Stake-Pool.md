@@ -108,7 +108,7 @@ cardano-cli query protocol-parameters \
 ```
 
 ```
-stakePoolDeposit=$(cat $NODE_HOME/protocol.json | jq -r '.stakePoolDeposit')
+stakePoolDeposit=$(cat ${DATA}/protocol.json | jq -r '.stakePoolDeposit')
 echo stakePoolDeposit: $stakePoolDeposit
 ```
 
