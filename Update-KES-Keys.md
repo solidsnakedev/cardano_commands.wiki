@@ -44,7 +44,7 @@ cardano-cli node issue-op-cert \
 --cold-signing-key-file $POOL_KEYS/cold.skey \
 --operational-certificate-issue-counter $POOL_KEYS/cold.counter \
 --kes-period ### \
---out-file $POOL_KEYS/data/node.cert
+--out-file $DATA/node.cert
 ```
 ## Save new `cold.counter` to cold storage
 
