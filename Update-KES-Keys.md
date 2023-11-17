@@ -33,18 +33,18 @@ cardano-cli node key-gen-KES \
 # AIR GAPPED NODE
 ## Set Poolkeys directory
 ```
-POOLKEYS=/home/amnesia/pool-keys
+POOL_KEYS=/home/amnesia/pool-keys
 ```
-## Copy cold keys to `POOLKEYS` directory
+## Copy cold keys to `POOL_KEYS` directory
 
 ## Generate operational certificate (node cert)
 ```
 cardano-cli node issue-op-cert \
---kes-verification-key-file $POOLKEYS/kes.vkey \
---cold-signing-key-file $POOLKEYS/cold.skey \
---operational-certificate-issue-counter $POOLKEYS/cold.counter \
+--kes-verification-key-file $POOL_KEYS/kes.vkey \
+--cold-signing-key-file $POOL_KEYS/cold.skey \
+--operational-certificate-issue-counter $POOL_KEYS/cold.counter \
 --kes-period ### \
---out-file $POOLKEYS/data/node.cert
+--out-file $POOL_KEYS/data/node.cert
 ```
 ## Save new `cold.counter` to cold storage
 
