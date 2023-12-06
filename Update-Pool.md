@@ -1,7 +1,7 @@
 # Requirements
 
 ```
-NODE_HOME=...
+NODE_HOME=/node
 ```
 
 ```
@@ -9,6 +9,9 @@ POOL_KEYS=${NODE_HOME}/pool-keys
 ```
 ```
 DATA=${POOL_KEYS}/data
+```
+```
+NETWORK=--mainnet
 ```
 
 ## Download last "pool metadata"
