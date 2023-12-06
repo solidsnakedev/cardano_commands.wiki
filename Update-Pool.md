@@ -59,6 +59,9 @@ cardano-cli stake-pool registration-certificate \
 
 ## DNS based
 ```
+DNS_RELAY=relay-1.elemt.xyz
+```
+```
 cardano-cli stake-pool registration-certificate \
 --cold-verification-key-file ${POOL_KEYS}/cold.vkey \
 --vrf-verification-key-file ${POOL_KEYS}/vrf.vkey \
@@ -68,7 +71,7 @@ cardano-cli stake-pool registration-certificate \
 --pool-reward-account-verification-key-file ${POOL_KEYS}/stake.vkey \
 --pool-owner-stake-verification-key-file ${POOL_KEYS}/stake.vkey \
 --mainnet \
---single-host-pool-relay relay-1.elemt.xyz \
+--single-host-pool-relay ${DNS_RELAY} \
 --pool-relay-port 6000 \
 --metadata-url ${URL_METADATA} \
 --metadata-hash $(cat ${DATA}/pool_MetadataHash.txt) \
