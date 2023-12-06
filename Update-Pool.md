@@ -36,7 +36,7 @@ COST=340000000
 ```
 MARGIN=0.019
 ```
-
+## IP Based
 ```
 RELAY=194.163.164.5
 ```
@@ -51,6 +51,24 @@ cardano-cli stake-pool registration-certificate \
 --pool-owner-stake-verification-key-file ${POOL_KEYS}/stake.vkey \
 --mainnet \
 --pool-relay-ipv4 ${RELAY} \
+--pool-relay-port 6000 \
+--metadata-url ${URL_METADATA} \
+--metadata-hash $(cat ${DATA}/pool_MetadataHash.txt) \
+--out-file ${DATA}/pool-registration.cert
+```
+
+## DNS based
+```
+cardano-cli stake-pool registration-certificate \
+--cold-verification-key-file ${POOL_KEYS}/cold.vkey \
+--vrf-verification-key-file ${POOL_KEYS}/vrf.vkey \
+--pool-pledge ${PLEDGE} \
+--pool-cost ${COST} \
+--pool-margin ${MARGIN} \
+--pool-reward-account-verification-key-file ${POOL_KEYS}/stake.vkey \
+--pool-owner-stake-verification-key-file ${POOL_KEYS}/stake.vkey \
+--mainnet \
+--single-host-pool-relay relay-1.elemt.xyz \
 --pool-relay-port 6000 \
 --metadata-url ${URL_METADATA} \
 --metadata-hash $(cat ${DATA}/pool_MetadataHash.txt) \
